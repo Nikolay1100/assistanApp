@@ -9,12 +9,13 @@ class OpenRouterService
 {
       protected string $apiKey;
       protected string $model;
-      protected string $url = 'https://openrouter.ai/api/v1/chat/completions';
+      protected string $url;
 
       public function __construct()
       {
             $this->apiKey = config('services.openrouter.key');
-            $this->model = config('services.openrouter.model', 'google/gemma-2-9b-it:free');
+            $this->model = config('services.openrouter.model');
+            $this->url = config('services.openrouter.url');
       }
 
       public function getChatResponse(array $messages)
@@ -23,8 +24,8 @@ class OpenRouterService
                   $response = Http::withHeaders([
                         'Authorization' => 'Bearer ' . $this->apiKey,
                         'Content-Type' => 'application/json',
-                        'HTTP-Referer' => config('app.url'), // Optional, for OpenRouter analytics
-                        'X-Title' => config('app.name'), // Optional
+                        'HTTP-Referer' => config('app.url'),
+                        'X-Title' => config('app.name'),
                   ])->post($this->url, [
                         'model' => $this->model,
                         'messages' => $messages,

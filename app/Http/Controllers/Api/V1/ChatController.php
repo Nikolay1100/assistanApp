@@ -38,10 +38,13 @@ class ChatController extends Controller
                   'content' => $request->message,
             ]);
 
-            // Get history for context
+            // Get history for context (last 20 messages to prevent token overflow)
             $history = $visitor->messages()
-                  ->orderBy('created_at', 'asc')
+                  ->orderBy('created_at', 'desc')
+                  ->take(20)
                   ->get()
+                  ->reverse()
+                  ->values()
                   ->map(fn($msg) => [
             'role' => $msg->role,
             'content' => $msg->content,
@@ -49,6 +52,12 @@ class ChatController extends Controller
                   ->toArray();
 
             // Get AI response
+            $systemPrompt = [
+                  'role' => 'system',
+                  'content' => config('services.openrouter.prompt'),
+            ];
+            array_unshift($history, $systemPrompt);
+
             $aiResponse = $this->aiService->getChatResponse($history);
 
             // Save AI response
@@ -75,9 +84,13 @@ class ChatController extends Controller
                   return response()->json([]);
             }
 
+            // Fetch only the last 50 messages to keep loading fast
             $messages = $visitor->messages()
-                  ->orderBy('created_at', 'asc')
-                  ->get();
+                  ->orderBy('created_at', 'desc')
+                  ->take(50)
+                  ->get()
+                  ->reverse()
+                  ->values();
 
             return response()->json($messages);
       }

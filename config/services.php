@@ -37,7 +37,9 @@ return [
 
     'openrouter' => [
         'key' => env('OPENROUTER_API_KEY'),
-        'model' => env('OPENROUTER_MODEL', 'google/gemma-2-9b-it:free'),
+        'model' => env('OPENROUTER_MODEL', 'openrouter/free'),
+        'url' => env('OPENROUTER_URL', 'https://openrouter.ai/api/v1/chat/completions'),
+        'prompt' => env('OPENROUTER_PROMPT', 'Ты — ИИ-ассистент.'),
     ],
 
 ];

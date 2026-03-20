@@ -23,9 +23,22 @@ onMounted(() => {
     title.value = container.getAttribute('data-title') || 'Fitbot Assistant';
     userId.value = container.getAttribute('data-user-id') || 'demo-user';
   }
-  // Подгрузим историю, если нужно (опционально)
-  // loadHistory();
+  // Подгружаем историю
+  loadHistory();
 });
+
+const loadHistory = async () => {
+  try {
+    const history = await chatService.getHistory(userId.value);
+    if (history && history.length > 0) {
+      const welcomeMessage = messages.value[0];
+      messages.value = [welcomeMessage, ...history];
+      scrollToBottom();
+    }
+  } catch (error) {
+    console.error('Не удалось загрузить историю чата:', error);
+  }
+};
 
 const scrollToBottom = async () => {
   await nextTick();
@@ -40,8 +53,7 @@ const toggleChat = () => {
 };
 
 const newChat = () => {
-  messages.value = [messages.value[0]]; // Оставляем только приветствие
-  // Можно добавить запрос на очистку на бэкенде, если нужно
+  messages.value = [messages.value[0]];
 };
 
 const sendMessage = async () => {
@@ -55,9 +67,7 @@ const sendMessage = async () => {
   isTyping.value = true;
   try {
     const response = await chatService.sendMessage(userId.value, content);
-    // Предполагаем, что бэкенд возвращает { response: "ИИ текст" } 
-    // или { message: { content: "ИИ текст" } }
-    const aiResponse = response.response || response.message?.content || "Извините, произошла ошибка.";
+    const aiResponse = response.message || "Извините, ответ от ИИ не получен.";
     messages.value.push({ role: 'assistant', content: aiResponse });
   } catch (error) {
     messages.value.push({ role: 'assistant', content: 'Ошибка связи с сервером.' });
@@ -98,9 +108,6 @@ const sendMessage = async () => {
         </div>
 
         <div class="fitbot-footer">
-          <button class="fitbot-attach">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path></svg>
-          </button>
           <input 
             v-model="message" 
             @keyup.enter="sendMessage"
