@@ -40,6 +40,29 @@
                 <p>Контекст сохраняется в MySQL по внешнему ID пользователя.</p>
             </div>
         </div>
+
+        <div class="embed-section" style="margin-top: 50px;">
+            <h2>Embed Fitbot</h2>
+            <p>Copy this snippet into your page. The widget automatically interacts with the API domain from where it's served.</p>
+            <div style="background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 8px; font-family: monospace; overflow-x: auto; line-height: 1.5;">
+&lt;!-- Шаг 1: Добавьте контейнер и стили --&gt;
+&lt;link rel="stylesheet" href="{{ asset('widget/widget.css') }}"&gt;
+&lt;div id="fitbot" 
+     data-title="Fitbot Assistant" 
+     data-api-domain="{{ url('/') }}"&gt;
+&lt;/div&gt;
+
+&lt;!-- Шаг 2: Инициализируйте пользователя и скрипт --&gt;
+&lt;script&gt;
+  var userId = "demo-user-" + Math.floor(Math.random() * 10000); // Замените на реальный ID пользователя в вашей системе
+  document.getElementById("fitbot").setAttribute("data-user-id", userId);
+&lt;/script&gt;
+&lt;script src="{{ asset('widget/widget.js') }}" async&gt;&lt;/script&gt;
+            </div>
+            <p style="font-size: 0.9em; color: #64748b; margin-top: 10px;">
+                Customize the header text via <code>data-title</code>. You must provide your own API domain URL via <code>data-api-domain</code>. The user ID script tracks individual users across sessions - replace the random generator with your own user identifier from Tilda/WordPress/etc.
+            </p>
+        </div>
     </div>
 
     <!-- КОД ВСТРОЙКИ ВИДЖЕТА -->
