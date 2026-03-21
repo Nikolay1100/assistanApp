@@ -101,6 +101,21 @@
          data-api-domain="{{ url('/') }}">
     </div>
 
+    <script>
+    (function() {
+        let userId = localStorage.getItem('fitbot_user_id');
+        if (!userId) {
+            userId = "user-" + Math.random().toString(36).substr(2, 9) + "-" + Date.now();
+            localStorage.setItem('fitbot_user_id', userId);
+        }
+        const fitbotContainer = document.getElementById("fitbot");
+        
+        if (fitbotContainer) {
+            fitbotContainer.setAttribute("data-user-id", userId);
+        }
+    })();
+    </script>
+
     <script src="{{ asset('widget/widget.js') }}?v={{ time() }}" async></script>
     <!-- КОНЕЦ КОДА ВСТРОЙКИ -->
 
