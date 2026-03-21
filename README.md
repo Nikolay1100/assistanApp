@@ -81,10 +81,10 @@ npm run build
 
 ```html
 <!-- Шаг 1: Добавьте контейнер и стили -->
-<link rel="stylesheet" href="http://ваш-домен-с-laravel/widget/widget.css">
+<link rel="stylesheet" href="https://ваш-домен/widget/widget.css">
 <div id="fitbot" 
      data-title="Fitbot Assistant" 
-     data-api-domain="http://ваш-домен-с-laravel">
+     data-api-domain="https://ваш-домен">
 </div>
 
 <!-- Шаг 2: Инициализируйте пользователя и скрипт -->
@@ -93,7 +93,7 @@ npm run build
   var userId = "user-" + Math.floor(Math.random() * 10000); 
   document.getElementById("fitbot").setAttribute("data-user-id", userId);
 </script>
-<script src="http://ваш-домен-с-laravel/widget/widget.js" async></script>
+<script src="https://ваш-домен/widget/widget.js" async></script>
 ```
 
 ---

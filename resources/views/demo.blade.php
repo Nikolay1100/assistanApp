@@ -33,7 +33,7 @@
         <div class="feature-grid">
             <div class="feature-card">
                 <h3>Умные ответы</h3>
-                <p>Использует модель Gemma-2 для ответов по фитнесу.</p>
+                <p>Использует бесплатную модель для ответов по фитнесу.</p>
             </div>
             <div class="feature-card">
                 <h3>Запоминает всё</h3>
@@ -42,26 +42,55 @@
         </div>
 
         <div class="embed-section" style="margin-top: 50px;">
-            <h2>Embed Fitbot</h2>
-            <p>Copy this snippet into your page. The widget automatically interacts with the API domain from where it's served.</p>
-            <div style="background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 8px; font-family: monospace; overflow-x: auto; line-height: 1.5;">
-&lt;!-- Шаг 1: Добавьте контейнер и стили --&gt;
-&lt;link rel="stylesheet" href="{{ asset('widget/widget.css') }}"&gt;
-&lt;div id="fitbot" 
-     data-title="Fitbot Assistant" 
-     data-api-domain="{{ url('/') }}"&gt;
+            <h2>Widget Fitbot для сайта</h2>
+            <p>Пример HTML страницы для интеграции. Виджет автоматически взаимодействует с доменом API, с которого он обслуживается.</p>
+            <div style="background: #1e293b; color: #e2e8f0; padding: 20px; border-radius: 8px; font-family: monospace; overflow-x: auto; line-height: 1.5; white-space: pre-wrap;">&lt;!DOCTYPE html&gt;
+&lt;html lang="ru"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Мой Сайт с AI Ассистентом&lt;/title&gt;
+
+    &lt;!-- Стили виджета лучше подключать в секции &lt;head&gt;, чтобы они загрузились заранее, но можно и в &lt;body&gt; --&gt;
+    &lt;link rel="stylesheet" href="https://test.3d-printeri.ru/widget/widget.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+&lt;!-- Контент твоего сайта --&gt;
+&lt;header&gt;
+    &lt;h1&gt;Добро пожаловать на мой сайт!&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;p&gt;ИИ ассистент должен появиться в виде круглой кнопки в правом нижнем углу поверх всего контента.&lt;/p&gt;
+&lt;/main&gt;
+
+&lt;!-- ========================================== --&gt;
+&lt;!-- КОД ВСТРОЙКИ ВИДЖЕТА FITBOT                --&gt;
+&lt;!-- (Добавляем в самом конце перед &lt;/body&gt;)    --&gt;
+&lt;!-- ========================================== --&gt;
+
+&lt;!-- 1. Контейнер, куда Vue.js "вмонтирует" чат --&gt;
+&lt;div id="fitbot"
+     data-title="Fitbot Assistant"
+     data-api-domain="https://test.3d-printeri.ru"&gt;
 &lt;/div&gt;
 
-&lt;!-- Шаг 2: Инициализируйте пользователя и скрипт --&gt;
+&lt;!-- 2. Скрипт инициализации пользователя --&gt;
 &lt;script&gt;
-  var userId = "demo-user-" + Math.floor(Math.random() * 10000); // Замените на реальный ID пользователя в вашей системе
-  document.getElementById("fitbot").setAttribute("data-user-id", userId);
+    // Имитация формирования уникального ID посетителя
+    // Подставьте свой ID
+    var userId = "demo-user-" + Math.floor(Math.random() * 10000);
+    // Привязываем этот ID к виджету
+    document.getElementById("fitbot").setAttribute("data-user-id", userId);
 &lt;/script&gt;
-&lt;script src="{{ asset('widget/widget.js') }}" async&gt;&lt;/script&gt;
-            </div>
-            <p style="font-size: 0.9em; color: #64748b; margin-top: 10px;">
-                Customize the header text via <code>data-title</code>. You must provide your own API domain URL via <code>data-api-domain</code>. The user ID script tracks individual users across sessions - replace the random generator with your own user identifier from Tilda/WordPress/etc.
-            </p>
+
+&lt;!-- 3. Основной JS-скрипт виджета --&gt;
+&lt;script src="https://test.3d-printeri.ru/widget/widget.js" async&gt;&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</div>
+
         </div>
     </div>
 
